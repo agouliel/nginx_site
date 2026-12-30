@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inspections app</title>
+<meta name="claude:search" content="Product page for Inspections, an iPhone and iPad app for vessel inspections that works offline. Shows app screenshots step by step, the iPad layout, how CSV questionnaires become questions, and privacy facts. Navy sea-themed landing page with waves and radar rings.">
+<meta name="description" content="Inspections is an iPhone and iPad app for vessel inspections. Answer questionnaires on board, attach photos and share the report, with no connection needed.">
+<link rel="icon" href="img/icon.webp">
+<style>
+:root{--navy:#0a132e;--blue:#21409a;--sea:#0b2d52;--cyan:#4fdcf2;--orange:#ff8b3d;--line:#d5dcea;--soft:#4a5673}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;color-scheme:light;background:#fff;color:var(--navy);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p{margin:0}
+h1,h2{line-height:1.06;letter-spacing:-.025em;font-weight:700;text-wrap:balance}
+h1{font-size:clamp(38px,5.6vw,64px)}
+h2{font-size:clamp(30px,4vw,46px)}
+h3{font-size:20px;line-height:1.25}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+.lead{font-size:19px;max-width:34em;margin-top:18px}
+
+.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(var(--navy),#1b3578)}
+nav{position:relative;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;padding-block:14px}
+nav b{display:flex;align-items:center;gap:12px;margin-right:auto;font-size:19px}
+nav img{width:42px;border-radius:10px}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+nav a:hover{text-decoration:underline}
+.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:32px;align-items:center}
+.hero .split{height:640px}
+.hero .copy{position:relative;z-index:3;padding-bottom:110px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;margin-top:30px;border-radius:26px;background:var(--orange);color:var(--navy);font-weight:650;text-decoration:none}
+.btn:hover{background:#ffa364}
+.meta{margin-top:16px;font-size:15px;color:#c6d4f2}
+.stage{position:relative;align-self:start;display:grid;justify-items:center;padding-top:20px}
+.rings{position:absolute;left:50%;top:300px;width:1100px;max-width:none;transform:translate(-50%,-50%)}
+.waves{position:absolute;z-index:2;left:50%;bottom:-1px;width:2880px;max-width:none;transform:translateX(-50%);pointer-events:none}
+.phone{position:relative;width:100%;max-width:310px;padding:9px;border-radius:50px;background:#05070f;box-shadow:0 0 0 2px #6b7a99}
+.phone img{width:100%;border-radius:41px}
+
+.walk{padding-block:clamp(56px,7vw,96px)}
+.top{display:flex;flex-wrap:wrap;gap:20px;align-items:end;justify-content:space-between}
+.top div:last-child{display:flex;gap:10px}
+button{width:48px;height:48px;border:0;border-radius:50%;background:var(--navy);color:#fff;font-size:22px;cursor:pointer}
+button:hover{background:var(--blue)}
+button:disabled{background:var(--line);color:var(--soft);cursor:default}
+.rail{display:flex;gap:32px;margin:36px 0 0;padding:4px max(16px,4vw,calc((100vw - 1240px)/2 + 4vw)) 12px;list-style:none;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(16px,4vw,calc((100vw - 1240px)/2 + 4vw))}
+.rail li{flex:0 0 min(270px,74vw);scroll-snap-align:start}
+.rail .phone{border-radius:44px;padding:8px}
+.rail .phone img{border-radius:36px}
+.rail h3{margin-top:22px}
+.rail p{margin-top:6px;color:var(--soft);font-size:16px}
+.note{color:var(--soft);font-size:14px;margin-top:20px}
+
+.pad{background:var(--cyan);padding-top:clamp(56px,7vw,96px);overflow:hidden}
+.pad .split{align-items:end;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pad .lead{margin:0}
+.tablet{margin-top:44px;padding:clamp(8px,1.4vw,18px) clamp(8px,1.4vw,18px) 0;border-radius:clamp(18px,3vw,40px) clamp(18px,3vw,40px) 0 0;background:#05070f}
+.tablet img{width:100%;aspect-ratio:2752/1880;object-fit:cover;object-position:top;border-radius:clamp(10px,1.8vw,24px) clamp(10px,1.8vw,24px) 0 0}
+
+.csv{padding-block:clamp(56px,7vw,96px)}
+.csv .split{gap:clamp(32px,6vw,88px)}
+dl{margin:34px 0 0;border-top:2px solid var(--navy)}
+dl div{display:grid;grid-template-columns:minmax(0,11.5em) minmax(0,1fr);gap:2px 16px;padding:11px 0;border-bottom:1px solid var(--line)}
+dt{font:14px/1.75 ui-monospace,Menlo,Consolas,monospace;color:var(--blue)}
+dd{margin:0}
+.csv .phone{justify-self:center;max-width:330px}
+
+.own{background:var(--sea);color:#fff;padding-block:clamp(56px,7vw,96px) 40px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(24px,4vw,56px);margin-top:40px}
+.facts p{margin-top:8px;color:#cfe0f3}
+footer{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;margin-top:64px;padding-top:20px;border-top:1px solid #3a5f88}
+footer span{margin-right:auto}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+
+@media(max-width:820px){
+ .split,.pad .split,.facts{grid-template-columns:minmax(0,1fr)}
+ .hero .split{height:auto;gap:12px}
+ .hero .copy{padding:28px 0 0}
+ .stage{height:470px}
+ .hero .phone{max-width:270px}
+ .pad .split{gap:18px}
+}
+@media(max-width:480px){nav a{font-size:15px}nav{column-gap:16px}nav b{flex-basis:100%}dl div{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <nav class="in" aria-label="Main">
+    <b><img src="img/icon.webp" width="192" height="192" alt="">Inspections</b>
+    <a href="#how">How it works</a>
+    <a href="#ipad">iPad</a>
+    <a href="#questionnaires">Questionnaires</a>
+    <a href="https://goulielmos.org/inspections/support">Support</a>
+  </nav>
+  <div class="in split">
+    <div class="copy">
+      <h1>Vessel inspections, even offline</h1>
+      <p class="lead">Work through your questionnaires on board, record what you find with comments and photos, and share the finished report.</p>
+      <a class="btn" href="#how">See how it works</a>
+      <p class="meta">For iPhone and iPad, iOS or iPadOS 17 and later</p>
+    </div>
+    <div class="stage">
+      <svg class="rings" viewBox="0 0 1100 1100" fill="none" stroke="#4fdcf2" aria-hidden="true">
+        <path d="M550 550 550 40A510 510 0 0 1 911 189Z" fill="#4fdcf2" fill-opacity=".1" stroke="none"/>
+        <g stroke-width="2"><circle cx="550" cy="550" r="250" opacity=".55"/><circle cx="550" cy="550" r="375" opacity=".35"/><circle cx="550" cy="550" r="510" opacity=".22"/></g>
+        <path d="M815 285A375 375 0 0 1 815 815" stroke="#ff8b3d" stroke-width="5"/>
+      </svg>
+      <div class="phone"><img src="img/iphone-04-questions.webp" width="780" height="1696" alt="Safety Management questionnaire on iPhone, with questions marked Yes, No, not seen or unanswered"></div>
+    </div>
+  </div>
+  <svg class="waves" viewBox="0 0 2880 150" aria-hidden="true">
+    <path fill="#1d5a8f" d="M0 40q60-36 120 0t120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0V150H0Z"/>
+    <path fill="#144271" d="M-60 76q60-32 120 0t120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0V150H-60Z"/>
+    <path fill="#0b2d52" d="M0 112q60-28 120 0t120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0V150H0Z"/>
+  </svg>
+</header>
+
+<main>
+<section class="walk" id="how">
+  <div class="in top">
+    <div><h2>From first question to finished report</h2></div>
+    <div><button id="prev" aria-label="Previous screens">←</button><button id="next" aria-label="Next screens">→</button></div>
+  </div>
+  <ul class="rail" id="rail" tabindex="0" aria-label="App screens">
+    <li><div class="phone"><img src="img/iphone-01-dashboard.webp" width="780" height="1696" alt="Home screen with pending inspections, completed inspections and settings"></div>
+      <h3>Start from the home screen</h3><p>See how many inspections are in progress and how many are done.</p></li>
+    <li><div class="phone"><img src="img/iphone-02-pending.webp" width="780" height="1696" alt="Pending inspections list with three vessels and their progress bars"></div>
+      <h3>Pick up where you left off</h3><p>Each vessel shows its port, date and progress. Search by vessel, port or code.</p></li>
+    <li><div class="phone"><img src="img/iphone-04-questions.webp" width="780" height="1696" alt="Questions grouped by chapter with their answers"></div>
+      <h3>Go chapter by chapter</h3><p>Answers, comments and open questions are visible in the list.</p></li>
+    <li><div class="phone"><img src="img/iphone-05-answer.webp" width="780" height="1696" alt="Answer screen with guidance, expected evidence, Yes, No and N/S buttons and a comment"></div>
+      <h3>Record what you found</h3><p>Choose Yes, No or N/S (not seen), then add a comment and photos.</p></li>
+    <li><div class="phone"><img src="img/iphone-03-progress.webp" width="780" height="1696" alt="Progress screen showing 8 of 10 questions answered"></div>
+      <h3>Check before you submit</h3><p>Tap a count to open those questions, such as the unanswered ones.</p></li>
+    <li><div class="phone"><img src="img/iphone-06-completed.webp" width="780" height="1696" alt="Completed inspections list, one marked as exported"></div>
+      <h3>Share the report</h3><p>A submitted inspection is locked. Share it as a ZIP file with its answers and photos.</p></li>
+  </ul>
+  <p class="in note">Vessels and inspections in the screenshots are fictional.</p>
+</section>
+
+<section class="pad" id="ipad">
+  <div class="in">
+    <div class="split">
+      <h2>The whole inspection at a glance on iPad</h2>
+      <p class="lead">The larger screen fits the overall result and each questionnaire’s counts together, so negative observations and gaps are easy to spot.</p>
+    </div>
+    <div class="tablet"><img src="img/ipad-03-progress.webp" width="2000" height="1500" loading="lazy" alt="Progress screen on iPad with totals for all questionnaires and for Safety Management"></div>
+  </div>
+</section>
+
+<section class="csv" id="questionnaires">
+  <div class="in split">
+    <div>
+      <h2>Bring your own questionnaires</h2>
+      <p class="lead">Write your questions in a spreadsheet, save it as CSV and add it in Settings. One row becomes one question, with its guidance and the evidence to look for.</p>
+      <dl>
+        <div><dt>questionnaire_name</dt><dd>Safety Management</dd></div>
+        <div><dt>chapter_text</dt><dd>Emergency Preparedness</dd></div>
+        <div><dt>question_code</dt><dd>2.2</dd></div>
+        <div><dt>question_text</dt><dd>Is the emergency equipment in good order?</dd></div>
+        <div><dt>guidance</dt><dd>Inspect lifejackets, extinguishers and breathing devices.</dd></div>
+        <div><dt>expected_evidence</dt><dd>Equipment inspection records</dd></div>
+      </dl>
+      <p class="note">Main columns shown. The <a href="https://goulielmos.org/inspections/support">support page</a> lists all of them.</p>
+    </div>
+    <div class="phone"><img src="img/iphone-05-answer.webp" width="780" height="1696" loading="lazy" alt="The same question 2.2 as it appears in the app"></div>
+  </div>
+</section>
+</main>
+
+<section class="own">
+  <div class="in">
+    <h2>Your inspections stay on your device</h2>
+    <div class="facts">
+      <div><h3>No connection needed</h3><p>Inspections are created, answered and stored on the iPhone or iPad itself.</p></div>
+      <div><h3>No data collected</h3><p>The app has no advertising, analytics or tracking.</p></div>
+      <div><h3>You choose what to share</h3><p>A report goes only to the app or person you pick. Your files are also available in the Files app.</p></div>
+    </div>
+    <footer>
+      <span>Inspections for iPhone and iPad</span>
+      <a href="https://goulielmos.org/inspections/support">Support</a>
+      <a href="https://goulielmos.org/inspections/privacy">Privacy policy</a>
+    </footer>
+  </div>
+</section>
+
+<script>
+{
+  const rail = document.getElementById('rail'), prev = document.getElementById('prev'), next = document.getElementById('next');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const go = d => rail.scrollBy({ left: d * (rail.children[1].offsetLeft - rail.children[0].offsetLeft), behavior: calm.matches ? 'auto' : 'smooth' });
+  const sync = () => {
+    prev.disabled = rail.scrollLeft < 8;
+    next.disabled = rail.scrollLeft > rail.scrollWidth - rail.clientWidth - 8;
+  };
+  prev.addEventListener('click', () => go(-1));
+  next.addEventListener('click', () => go(1));
+  rail.addEventListener('keydown', e => {
+    const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (d) { e.preventDefault(); go(d); }
+  });
+  rail.addEventListener('scroll', sync, { passive: true });
+  addEventListener('resize', sync);
+  sync();
+}
+</script>
+</body>
+</html>
